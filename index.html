@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f6f4ef">
+<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0F" media="(prefers-color-scheme: dark)">
 <title>Treino</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#f6f4ef;--card:#fff;--tx:#1f1e1c;--mu:#6b6a65;--ln:#e3e0d8;--ac:#d85a30;--pr:#b4b2a9;--bad:#a32d2d}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--card:#262522;--tx:#eeece6;--mu:#a3a19a;--ln:#3a3935;--ac:#f0997b;--pr:#6b6a65;--bad:#f09595}}
+:root{--bg:#F5F0E6;--card:#FFFDF8;--tx:#1A1812;--mu:#6b665c;--ln:#E6E1D7;--ac:#A855F7;--act:#7E22CE;--on:#F1E6FE;--onb:#A855F7;--btx:#fff;--pr:#b9b3a7;--bad:#C10016}
+@media (prefers-color-scheme:dark){:root{--bg:#0A0A0F;--card:#15141C;--tx:#F5F0E6;--mu:#a29d93;--ln:#2A2833;--ac:#A855F7;--act:#C08BFA;--on:#2B1A45;--onb:#A855F7;--btx:#fff;--pr:#55525e;--bad:#ff5a6a}}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,system-ui,sans-serif}
 main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:24px;font-weight:600;margin:0 0 4px}
@@ -21,16 +22,16 @@ h3{font-size:16px;font-weight:600;margin:0}
 .nav button{flex:1;font:inherit;font-size:15px;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx)}
 .nav button:active{background:var(--ln)}
 .txt{white-space:pre-line;margin-top:10px}
-.tag{display:inline-block;font-size:13px;color:var(--ac);border:1px solid var(--ac);border-radius:20px;padding:2px 10px;margin-top:8px}
+.tag{display:inline-block;font-size:13px;color:var(--act);border:1px solid var(--ac);border-radius:20px;padding:2px 10px;margin-top:8px}
 .fig{display:flex;align-items:center;justify-content:center;margin:8px 0}
 .lb{font-size:11px;fill:var(--mu)}
-a{color:var(--ac)}
+a{color:var(--act)}
 main{padding-bottom:200px}
 .bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.b{font:inherit;font-size:15px;padding:10px 14px;border-radius:10px;border:1px solid var(--ac);background:transparent;color:var(--ac)}
-.b.f{background:var(--ac);color:var(--card);border-color:var(--ac)}
+.b{font:inherit;font-size:15px;padding:10px 14px;border-radius:10px;border:1px solid var(--ac);background:transparent;color:var(--act)}
+.b.f{background:var(--ac);color:var(--btx);border-color:var(--ac)}
 .ok{font:inherit;font-size:15px;padding:10px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx)}
-.ok.on{background:#1d9e75;border-color:#1d9e75;color:#fff}
+.ok.on{background:var(--on);border-color:var(--onb);color:var(--act)}
 .chk{margin-top:12px}
 .chk .mu{margin-bottom:6px}
 #prog{font-size:14px;color:var(--mu);margin:-4px 0 12px}
@@ -41,7 +42,7 @@ main{padding-bottom:200px}
 #tt{font-size:13px;color:var(--mu)}
 #tl{font-size:17px;font-weight:600;margin-top:2px}
 #tc{font-size:56px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;margin:4px 0}
-#tc.fim{color:var(--ac)}
+#tc.fim{color:var(--act)}
 #tn{font-size:13px;color:var(--mu);min-height:18px}
 #bar .bts{margin-top:10px}
 #bar .b{flex:1}
@@ -55,7 +56,7 @@ main{padding-bottom:200px}
 <div id="dia"></div>
 <h2>Exercícios do treino em casa</h2>
 <div id="prog"></div>
-<p class="mu">Terça e quinta, logo depois da esteira. Faça em circuito: 30 s de descanso entre exercícios e 1 min entre voltas. Preto é o começo, laranja é o movimento.</p>
+<p class="mu">Terça e quinta, logo depois da esteira. Faça em circuito: 30 s de descanso entre exercícios e 1 min entre voltas. O traço neutro é o começo, o roxo é o movimento.</p>
 <div id="ex"></div>
 </main>
 <div id="bar"><div class="in"><div id="tt"></div><div id="tl"></div><div id="tc">0:00</div><div id="tn"></div>
