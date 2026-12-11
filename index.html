@@ -66,6 +66,7 @@ a{color:var(--act)}
 <div id="prog"></div>
 <p class="mu" id="pcasa">Faça em circuito: 30 s de descanso entre exercícios e 1 min entre voltas. O traço neutro é o começo, o roxo é o movimento.</p>
 <div id="ex"></div>
+<div class="card" id="cenvia"><h3>Enviar para o Claude</h3><div class="mu">Toda sexta, junto com o print da balança: copie e cole no chat.</div><div class="bts"><button class="b f" id="copia">Copiar semana</button></div><textarea id="copiatxt" class="hide" readonly style="width:100%;height:90px;margin-top:10px;font:13px/1.4 -apple-system,system-ui,sans-serif;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);padding:8px"></textarea></div>
 </section>
 </main>
 <div id="bar"><div class="in"><div id="tt"></div><div id="tl"></div><div id="tc">0:00</div><div id="tn"></div>
@@ -129,6 +130,9 @@ const tot=v*ex.length;let txt='';if(v){const vf=[...Array(v).keys()].filter(k=>e
 $('prog').textContent=txt;const vis=v>0;['hcasa','pcasa','prog'].forEach(id=>$(id).style.display=vis?'':'none');document.querySelectorAll('.exc,.cv').forEach(el=>el.style.display=vis?'':'none')}
 
 function mostra(){treino();checks()}
+function resumo(){const h=hojeISO();const dias={};let d=INI;while(d<=h&&d<=FIM){const t=treinoEm(d);if(t){const o=diaSt(d);const vf=t.v?[...Array(t.v).keys()].filter(k=>ex.every((_,i)=>((o.ex||{})[i]||[])[k])).length:0;dias[d]={tipo:t.t,fase:faseEm(d),est:!!o.est,voltas:vf,de:t.v,along:!!o.along}}d=addD(d,1)}
+return 'treino-semana '+JSON.stringify({app:PFX,gerado:h,dias})}
+$('copia').onclick=async()=>{const txt=resumo();try{await navigator.clipboard.writeText(txt);$('copia').textContent='Copiado ✓';setTimeout(()=>$('copia').textContent='Copiar semana',2500)}catch(e){const ta=$('copiatxt');ta.value=txt;ta.classList.remove('hide');ta.select()}};
 const ALONG=[['Frente da coxa, perna direita',30],['Frente da coxa, perna esquerda',30],['Trás da coxa, perna direita',30],['Trás da coxa, perna esquerda',30],['Frente do quadril, lado direito',30],['Frente do quadril, lado esquerdo',30]];
 let T=null,ac=null,wl=null,lastS=null;
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
