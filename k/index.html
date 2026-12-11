@@ -102,7 +102,7 @@ const br=(x,c=1)=>x.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFract
 function get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function faseEm(d){if(d<INI||d>FIM)return null;if(d<F1)return 0;return Math.min(4,1+Math.floor((new Date(d+'T12:00:00')-new Date(F1+'T12:00:00'))/864e5/14))}
-function treinoEm(d){if(d<INI||d>FIM)return null;const w=wd(d);if(w>4)return null;const f=faseEm(d);return f===null?null:(TPL[f]||{})[w]||null}
+function treinoEm(d){if(d<INI||d>FIM)return null;const w=wd(d);if(w>5)return null;const f=faseEm(d);return f===null?null:(TPL[f]||{})[w]||null}
 const diaSt=d=>get(PFX+d,{});
 function casaOk(d,t){const s=diaSt(d);return !t.v||ex.every((_,i)=>{const a=(s.ex||{})[i]||[];for(let k=0;k<t.v;k++)if(!a[k])return false;return true})}
 function status(d){const t=treinoEm(d);if(!t)return '';const s=diaSt(d);if(s.est&&casaOk(d,t))return 'ok';if(s.est||(s.ex&&Object.keys(s.ex).length))return 'parc';return d<hojeISO()?'falta':'plan'}
